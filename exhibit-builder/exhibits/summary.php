@@ -3,9 +3,7 @@ $exhibitTitle = metadata('exhibit', 'title');
 $exhibitDescription = metadata('exhibit', 'description', array('no_escape' => true));
 $exhibitCredits = metadata('exhibit', 'credits');
 $pageTree = exhibit_builder_page_tree();
-$imageFile = $exhibit->getFile();
-$altText = ($imageFile && !empty($imageFile->alt_text)) ? $imageFile->alt_text : metadata('exhibit', 'title', array('no_escape' => true));
-$recordImage = record_image($exhibit, 'fullsize', ['alt' => $altText]);
+$recordImage = record_image($exhibit, 'fullsize');
 
 echo head(array('title' => $exhibitTitle, 'bodyclass'=>'exhibits summary'));
 ?>

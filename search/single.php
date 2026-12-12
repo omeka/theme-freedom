@@ -10,9 +10,7 @@ set_current_record($recordType, $record);
 $isGrid = $isGrid ?? false;
 $headingLevel = $headingLevel ?? 2;
 $title = $searchText['title'] ? $searchText['title'] : '[Unknown]';
-$imageFile = $record->getFile();
-$altText = ($imageFile ? $imageFile->getAltText() : '') ?: $title;
-$recordImage = record_image($recordType, 'square_thumbnail', ['alt' => $altText]);
+$recordImage = record_image($recordType, 'square_thumbnail');
 $decoration = get_theme_option('image_decoration');
 $decorationClass = '';
 

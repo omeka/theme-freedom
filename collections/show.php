@@ -1,9 +1,7 @@
 <?php
 $collectionTitle = metadata('collection', 'display_title');
 $totalItems = metadata('collection', 'total_items');
-$imageFile = $collection->getFile();
-$altText = ($imageFile && !empty($imageFile->alt_text)) ? $imageFile->alt_text : metadata('collection', 'display_title', array('no_escape' => true));
-$recordImage = record_image($collection, 'fullsize', ['alt' => $altText]);
+$recordImage = record_image($collection, 'fullsize');
 ?>
 
 <?php echo head(array('title' => $collectionTitle, 'bodyclass' => 'collections show')); ?>
