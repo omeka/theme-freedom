@@ -27,19 +27,18 @@ if ($primary) {
 ?>
 
 <li class="collection resource <?php echo ($isGrid) ? '' : 'media-object'; ?>" style="<?php echo $style; ?>">
-    <!-- Thumbnail -->
-    <?php if ($collectionImage) : ?>
-        <div class="resource__thumbnail <?php echo $decorationClass; ?>">
-            <?php echo link_to($collection, 'show', $collectionImage, array('class' => 'thumbnail', 'tabindex' => '-1', 'aria-hidden' => 'true')); ?>
-        </div>
-    <?php endif; ?>
+    <!-- Thumbnail and title -->
+    <?php
+    $linkContent = ($collectionImage) ? '<div class="resource__thumbnail ' . $decorationClass . '">' . $collectionImage . '</div>' : '';
+    $linkContent .= '<h' . $headingLevel . ' class="resource__heading">' . $title . '</h' . $headingLevel . '>';
+    echo link_to($collection, 'show', $linkContent, array('class' => 'resource__link'));
+    ?>
 
     <!-- Content -->
     <div class="resource__content">
         <?php echo freedom_record_tags($collection, '', $excludeTag); ?>
         <!-- Metadata -->
         <div class="resource__meta <?php echo ($isGrid) ? '' : 'media-object-section'; ?>">
-            <h<?php echo $headingLevel; ?> class="resource__heading"><?php echo link_to($collection, 'show', $title); ?></h<?php echo $headingLevel; ?>>
             <?php if ($description) : ?>
                 <p class="description <?php echo $truncateDesc; ?>"><?php echo $description; ?></p>
             <?php endif; ?>
@@ -49,9 +48,8 @@ if ($primary) {
             <?php endif; ?>
 
             <?php echo link_to_items_browse(__('View the items in %s', metadata($collection, 'rich_title', array('no_escape' => true))), array('collection' => metadata($collection, 'id')), array('class' => 'view-items-link')); ?>
+
+            <?php fire_plugin_hook('public_collections_browse_each', array('view' => $this, 'collection' => $collection)); ?>
         </div>
     </div>
-
-    <?php fire_plugin_hook('public_collections_browse_each', array('view' => $this, 'collection' => $collection)); ?>
-
 </li>
