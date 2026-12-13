@@ -26,22 +26,21 @@ if ($primary) {
 ?>
 
 <li class="item resource <?php echo ($isGrid) ? '' : 'media-object'; ?>" style="<?php echo $style; ?>">
-    <!-- Thumbnail -->
-    <?php if ($primaryMedia) : ?>
-        <div class="resource__thumbnail <?php echo $decorationClass; ?>">
-            <?php echo link_to($item, 'show', $primaryMedia, array('class' => 'thumbnail', 'tabindex' => '-1', 'aria-hidden' => 'true')); ?>
-        </div>
-    <?php endif; ?>
+    <!-- Thumbnail and title -->
+    <?php
+    $linkContent = ($primaryMedia) ? '<div class="resource__thumbnail ' . $decorationClass . '">' . $primaryMedia . '</div>' : '';
+    $linkContent .= '<h' . $headingLevel . ' class="resource__heading">' . $title . '</h' . $headingLevel . '>';
+    echo link_to($item, 'show', $linkContent, array('class' => 'resource__link'));
+    ?>
 
     <!-- Content -->
     <div class="resource__content">
         <?php echo freedom_record_tags($item, '', $excludeTag); ?>
-        <!-- Metadata -->
-        <div class="resource__meta <?php echo ($isGrid) ? '' : 'media-object-section'; ?>">
-            <h<?php echo $headingLevel; ?> class="resource__heading"><?php echo link_to($item, 'show', $title); ?></h<?php echo $headingLevel; ?>>
-            <?php if ($description) : ?>
+        <?php if ($description) : ?>
+            <!-- Metadata -->
+            <div class="resource__meta <?php echo ($isGrid) ? '' : 'media-object-section'; ?>">
                 <div class="description <?php echo $truncateDesc; ?>"><?php echo $description; ?></div>
-            <?php endif; ?>
-        </div>
+            </div>
+        <?php endif; ?>
     </div>
 </li>

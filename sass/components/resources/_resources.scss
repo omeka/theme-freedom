@@ -6,19 +6,63 @@
 @import "sort-links";
 
 .resource {
+    display: grid;
+    grid-template:
+        "thumbnail" auto
+        "tags" auto
+        "heading" auto
+        "meta" 1fr
+        / minmax(0, 1fr);
+
+    &__link {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-row: 1 / -1;
+        grid-template-columns: subgrid;
+        grid-template-rows: subgrid;
+        border-radius: inherit;
+    }
+
+    &__thumbnail {
+        grid-area: thumbnail;
+    }
+
     &__content {
-        padding: 15px;
+        display: contents;
+    }
+
+    .record-tags,
+    &__meta {
+        position: relative;
+        z-index: 1;
+    }
+
+    .record-tags {
+        grid-area: tags;
+        padding: 15px 15px 0;
     }
 
     &__heading {
+        grid-area: heading;
+        color: inherit;
         font-family: $font__body;
         font-size: 1.1rem;
         font-weight: 600;
-        margin-bottom: 0.8rem;
+        margin: 0;
+        padding: 5px 25px 0.8rem;
+
+        .resource:not(:has(.record-tags)) & {
+            padding-top: 20px;
+        }
+
+        .resource:not(:has(.resource__meta)) & {
+            padding-bottom: calc(0.8rem + 20px);
+        }
     }
 
     &__meta {
-        padding: 5px 10px;
+        grid-area: meta;
+        padding: 0 25px 20px;
     }
 
     p {

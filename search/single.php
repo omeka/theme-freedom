@@ -24,19 +24,15 @@ $class[] = strtolower($filter->filter($recordType));
 ?>
 
 <li class="<?php echo implode(' ', $class); ?>">
-    <!-- Thumbnail -->
-    <?php if ($recordImage) : ?>
-        <div class="resource__thumbnail <?php echo $decorationClass; ?>">
-            <?php echo link_to($record, 'show', $recordImage, array('class' => 'thumbnail', 'tabindex' => '-1', 'aria-hidden' => 'true')); ?>
-        </div>
-    <?php endif; ?>
+    <!-- Thumbnail and title -->
+    <?php
+    $linkContent = ($recordImage) ? '<div class="resource__thumbnail ' . $decorationClass . '">' . $recordImage . '</div>' : '';
+    $linkContent .= '<h' . $headingLevel . ' class="resource__heading">' . $title . '</h' . $headingLevel . '>';
+    echo link_to($record, 'show', $linkContent, array('class' => 'resource__link'));
+    ?>
 
     <!-- Content -->
     <div class="resource__content">
         <?php echo freedom_record_tags($record); ?>
-        <!-- Metadata -->
-        <div class="resource__meta <?php echo ($isGrid) ? '' : 'media-object-section'; ?>">
-            <h<?php echo $headingLevel; ?> class="resource__heading"><?php echo link_to($record, 'show', $title); ?></h<?php echo $headingLevel; ?>>
-        </div>
     </div>
 </li>
